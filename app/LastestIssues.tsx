@@ -16,7 +16,7 @@ const LastestIssues = async () => {
   return (
     <Card>
       <Heading size="4" mb="5">
-        Lastest Issues
+        Latest Issues
       </Heading>
       <Table.Root>
         <Table.Body>

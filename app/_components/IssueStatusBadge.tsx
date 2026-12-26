@@ -7,7 +7,7 @@ const statusMap: Record<
   { label: string; color: "red" | "violet" | "green" }
 > = {
   OPEN: { label: "open", color: "red" },
-  IN_PROGRESS: { label: "In progess", color: "violet" },
+  IN_PROGRESS: { label: "In progress", color: "violet" },
   CLOSED: { label: "closed", color: "green" },
 };
 const IssueStatusBadge = ({ status }: { status: Status }) => {
