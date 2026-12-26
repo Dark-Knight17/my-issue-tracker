@@ -26,6 +26,5 @@ export const commentSchema = z
   .object({
     comment: z.string().trim().min(1, "Comment is required").max(255),
     issueId: z.number().int("Issue ID must be an integer"),
-    authorId: z.string().min(1, "AuthorId is required").max(255),
   })
   .strict();

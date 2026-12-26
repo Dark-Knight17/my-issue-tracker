@@ -5,11 +5,10 @@ import { useState } from "react";
 
 interface Props {
   issueId: number;
-  authorId: string;
   onSuccess(): void;
 }
 
-const PostComment = ({ issueId, authorId, onSuccess }: Props) => {
+const PostComment = ({ issueId, onSuccess }: Props) => {
   const [comment, setComment] = useState("");
   const [posting, setPosting] = useState(false);
   const [error, setError] = useState("");
@@ -24,7 +23,6 @@ const PostComment = ({ issueId, authorId, onSuccess }: Props) => {
       const body = {
         comment,
         issueId,
-        authorId,
       };
       await axios.post(`/api/issues/${issueId}/comments`, body);
       setComment(""); // Clear input on success

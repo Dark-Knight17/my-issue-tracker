@@ -13,7 +13,6 @@ interface CommentWithAuthor {
   author: {
     id: string;
     name?: string;
-    email?: string;
     image?: string;
   };
 }
@@ -68,7 +67,7 @@ const Comments = ({ issueId, authorId }: Props) => {
         </Flex>
       </Card>
       {authorId && (
-        <PostComment issueId={issueId} authorId={authorId} onSuccess={refetch} />
+        <PostComment issueId={issueId} onSuccess={refetch} />
       )}
     </Flex>
   );

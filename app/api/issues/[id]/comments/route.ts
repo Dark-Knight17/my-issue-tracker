@@ -5,7 +5,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
   const session = await auth();
-  if (!session) return NextResponse.json({}, { status: 401 });
+  if (!session?.user?.email) return NextResponse.json({}, { status: 401 });
+
+  const author = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+  if (!author) return NextResponse.json({}, { status: 401 });
 
   const body = await request.json();
 
@@ -15,7 +21,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(validation.error.format(), { status: 400 });
 
   const newComment = await prisma.comment.create({
-    data: validation.data,
+    data: { ...validation.data, authorId: author.id },
   });
 
   return NextResponse.json(newComment, { status: 201 });
@@ -31,7 +37,7 @@ export async function GET(
       issueId: parseInt(params.id),
     },
     include: {
-      author: true,
+      author: { select: { id: true, name: true, image: true } },
     },
   });
   return NextResponse.json(comments);
