@@ -15,7 +15,7 @@ const IssueSummary = ({ open, inProgess, closed }: Props) => {
     status: Status;
   }[] = [
     { label: "Open Issues", value: open, status: "OPEN" },
-    { label: "In-Progess", value: inProgess, status: "IN_PROGRESS" },
+    { label: "In-Progress", value: inProgess, status: "IN_PROGRESS" },
     { label: "Closed Issues", value: closed, status: "CLOSED" },
   ];
   return (
